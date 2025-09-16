@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ .Title }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg bg-white border fixed-top shadow z-10">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/index.html">SMKN 4 Tasikmalaya</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#">Beranda</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link" href="#">Profil</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link" href="#">Ekstrakulikuler</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link" href="#"></a>
+                </li>
+            </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="vh-100">
+  <img src="https://web-smkn4.vercel.app/_nuxt/pembuka.C-Cl3k6R.jpg" 
+       class="w-100 h-100 object-fit-cover" 
+       alt="Gambar Fullscreen">
+</div>
+
+
+  <div class="container py-5">
+    <h1 class="text-center mb-5">{{ .Title }}</h1>
+
+    <div class="row gap-4">
+      <div class="col-md-5 mx-auto">
+        <div class="card shadow text-center">
+          <div class="card-body">
+            <h5 class="card-title">Jumlah Jurusan</h5>
+            <p class="display-6 fw-bold">{{ .JumlahJurusan }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-5 mx-auto">
+        <div class="card shadow text-center">
+          <div class="card-body">
+            <h5 class="card-title">Jumlah Siswa</h5>
+            <p class="display-6 fw-bold">{{ .JumlahSiswa }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================== DATA JURUSAN ================== -->
+    <h3 class="mt-5 mb-4 text-center">Daftar Jurusan</h3>
+    <div class="row g-4">
+      {{ range .Jurusan }}
+      <div class="col-md-4">
+        <div class="card text-white shadow">
+          <img src="{{ .Foto }}" 
+               class="card-img-top w-50 mx-auto d-block mt-3" 
+               alt="{{ .NamaJ }}" 
+               style="height:120px; object-fit:contain;">
+          <div class="card-body text-center bg-{{ .Warna }} mt-2">
+            <h5 class="card-title">{{ .NamaJ }}</h5>
+            <p class="card-text">{{ .Dek }}</p>
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
